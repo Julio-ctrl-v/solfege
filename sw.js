@@ -1,6 +1,6 @@
 /* Service worker : l'appli fonctionne hors connexion et se met à jour quand le réseau est disponible.
    Changer VERSION à chaque publication pour forcer le renouvellement du cache. */
-const VERSION = "solfege-2026-12-05c";
+const VERSION = "solfege-2026-12-05d";
 const PIANO = ["A1","C2","Ds2","Fs2","A2","C3","Ds3","Fs3","A3","C4","Ds4","Fs4","A4","C5","Ds5","Fs5","A5","C6","Ds6","Fs6","A6","C7"]
   .map(n => `./audio/piano/${n}.mp3`);
 const CORE = ["./", "./index.html", "./manifest.webmanifest",

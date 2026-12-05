@@ -491,10 +491,24 @@ function loadPiano(){
   const decode = b => new Promise((res, rej) => actx.decodeAudioData(b, res, rej));
   const get = n => fetch(`audio/piano/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); });
   pianoLoading = get("C4")                                   // les fichiers sont-ils installés ? (un seul essai)
-    .then(() => Promise.all(PIANO_FILES.map(n => get(n).then(decode).then(buf => [fileMidi(n), buf]))))
-    .then(list => { pianoBufs = list; })
+    .then(() => Promise.all(PIANO_FILES.map(get)))
+    .then(async raws => {                                    // décodage un par un pour limiter la mémoire du téléphone
+      const list = [];
+      for (let i = 0; i < raws.length; i++) list.push([fileMidi(PIANO_FILES[i]), trimBuf(await decode(raws[i]))]);
+      pianoBufs = list;
+    })
     .catch(() => { pianoBufs = null; });                     // pas de fichiers : piano de synthèse
   return pianoLoading;
+}
+function trimBuf(buf, secs=4.5){                           // les notes enregistrées durent ~20 s : on garde 4,5 s
+  const len = Math.min(buf.length, Math.floor(secs*buf.sampleRate));
+  if (len === buf.length) return buf;
+  const out = actx.createBuffer(buf.numberOfChannels, len, buf.sampleRate), fade = Math.floor(.08*buf.sampleRate);
+  for (let c = 0; c < buf.numberOfChannels; c++){
+    const o = out.getChannelData(c); o.set(buf.getChannelData(c).subarray(0, len));
+    for (let i = 0; i < fade; i++) o[len-1-i] *= i/fade;    // fondu final, sans clic
+  }
+  return out;
 }
 const whenPiano = () => (pianoBufs || !pianoLoading) ? Promise.resolve() : Promise.race([pianoLoading, new Promise(r => setTimeout(r, 2500))]);
 function sampleTone(midi, t, dur, vel){
