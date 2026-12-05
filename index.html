@@ -271,6 +271,9 @@ details.more .more-body{padding:0 14px 14px;font-size:14.5px;color:var(--text);o
 .srow small{color:var(--muted);text-align:right}
 .srow .bar{height:8px}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -1504,49 +1507,49 @@ const IV_FEEL = {
 
 /* Chansons repères : n = [[midi ou null (silence), durée en temps], …] ; hl = indices des 2 notes de l’intervalle */
 const SONGS = [
- {iv:"2m",dir:"asc",t:"Les Dents de la mer",by:"John Williams — le thème du requin",bpm:92,hl:[0,1],n:[[52,1],[53,1.5],[null,.5],[52,.5],[53,.5],[52,.5],[53,.5],[52,.25],[53,.25],[52,.25],[53,.25]],yt:"Les Dents de la mer thème John Williams"},
- {iv:"2m",dir:"asc",t:"La Panthère rose",by:"Henry Mancini",bpm:112,hl:[0,1],n:[[63,.5],[64,1.5],[66,.5],[67,1.5]],yt:"La Panthère rose thème Henry Mancini"},
- {iv:"2m",dir:"asc",t:"Hymne à la joie",by:"Beethoven — 9e symphonie",note:"après la note répétée",bpm:120,hl:[1,2],n:[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]],yt:"Hymne à la joie Beethoven"},
- {iv:"2M",dir:"asc",t:"Frère Jacques",by:"Comptine",bpm:112,hl:[0,1],n:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1]],yt:"Frère Jacques comptine"},
- {iv:"2M",dir:"asc",t:"Joyeux anniversaire",by:"Chanson traditionnelle",note:"après la note répétée",bpm:100,hl:[1,2],n:[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2]],yt:"Joyeux anniversaire chanson"},
- {iv:"2M",dir:"asc",t:"Au clair de la lune",by:"Chanson traditionnelle",note:"après les trois do",bpm:120,hl:[2,3],n:[[60,1],[60,1],[60,1],[62,1],[64,2],[62,2],[60,1],[64,1],[62,1],[62,1],[60,3]],yt:"Au clair de la lune chanson"},
- {iv:"2M",dir:"asc",t:"Douce nuit",by:"Chant de Noël (F. X. Gruber)",bpm:96,hl:[0,1],n:[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3]],yt:"Douce nuit chant de Noël"},
- {iv:"3m",dir:"asc",t:"Greensleeves",by:"Chanson anglaise traditionnelle",bpm:150,hl:[0,1],n:[[69,1],[72,2],[74,1],[76,1.5],[77,.5],[76,1],[74,2],[71,1],[67,1.5],[69,.5],[71,1],[72,2]],yt:"Greensleeves"},
- {iv:"3m",dir:"asc",t:"Smoke on the Water",by:"Deep Purple — le riff",bpm:112,hl:[0,1],n:[[67,1],[70,1],[72,1.5],[null,.5],[67,1],[70,1],[73,.5],[72,2]],yt:"Smoke on the Water Deep Purple"},
- {iv:"3m",dir:"asc",t:"Berceuse de Brahms",by:"Johannes Brahms",note:"après la note répétée",bpm:110,hl:[1,2],n:[[69,.5],[69,.5],[72,2],[69,.5],[69,.5],[72,2],[69,.5],[72,.5],[77,1],[76,1.5],[74,.5],[74,1],[72,1]],yt:"Berceuse de Brahms"},
- {iv:"3M",dir:"asc",t:"When the Saints Go Marching In",by:"Gospel, jazz de La Nouvelle-Orléans",bpm:160,hl:[0,1],n:[[60,1],[64,1],[65,1],[67,4],[60,1],[64,1],[65,1],[67,4]],yt:"When the Saints Go Marching In"},
- {iv:"3M",dir:"asc",t:"Kumbaya",by:"Chant traditionnel",bpm:100,hl:[0,1],n:[[60,1],[64,1],[67,2.5],[67,.5],[69,1],[69,1],[67,3]],yt:"Kumbaya my Lord"},
- {iv:"3M",dir:"asc",t:"Le Beau Danube bleu",by:"Johann Strauss II",note:"après la note répétée",bpm:150,hl:[1,2],n:[[62,1],[62,1],[66,1],[69,1],[69,2]],yt:"Le Beau Danube bleu Strauss"},
- {iv:"4J",dir:"asc",t:"La Marseillaise",by:"« Allons enfants… »",note:"après la note répétée",bpm:100,hl:[1,2],n:[[62,.75],[62,.25],[67,1],[67,1],[69,1],[69,1],[74,2],[71,.75],[67,.25]],yt:"La Marseillaise"},
- {iv:"4J",dir:"asc",t:"Marche nuptiale",by:"Wagner — Lohengrin",bpm:70,hl:[0,1],n:[[67,1],[72,.75],[72,.25],[72,2],[67,1],[74,.75],[71,.25],[72,2]],yt:"Marche nuptiale Wagner Lohengrin"},
- {iv:"4J",dir:"asc",t:"Mon beau sapin",by:"Chant de Noël",bpm:90,hl:[0,1],n:[[62,1],[67,.75],[67,.25],[67,1.5],[69,.5],[71,.75],[71,.25],[71,1.5]],yt:"Mon beau sapin chanson"},
- {iv:"4J",dir:"asc",t:"Ce n’est qu’un au revoir",by:"Auld Lang Syne",bpm:90,hl:[0,1],n:[[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1]],yt:"Ce n'est qu'un au revoir"},
- {iv:"4J",dir:"asc",t:"Amazing Grace",by:"Hymne traditionnel",bpm:100,hl:[0,1],n:[[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2]],yt:"Amazing Grace"},
- {iv:"TT",dir:"asc",t:"Maria",by:"Leonard Bernstein — West Side Story",bpm:70,hl:[0,1],n:[[60,1],[66,1],[67,3]],yt:"Maria West Side Story"},
- {iv:"TT",dir:"asc",t:"Les Simpson",by:"Générique de Danny Elfman — « The Simp-… »",note:"deux premières notes",bpm:100,hl:[0,1],n:[[72,.7],[78,2]],yt:"Les Simpson générique"},
- {iv:"5J",dir:"asc",t:"Ah ! vous dirai-je, maman",by:"Comptine (variations de Mozart)",note:"après la note répétée",bpm:110,hl:[1,2],n:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2]],yt:"Ah vous dirai-je maman"},
- {iv:"5J",dir:"asc",t:"Star Wars",by:"John Williams — thème principal",note:"après les trois notes d’appel",bpm:100,hl:[3,4],n:[[55,1/3],[55,1/3],[55,1/3],[60,2],[67,2],[65,1/3],[64,1/3],[62,1/3],[72,2],[67,1]],yt:"Star Wars main theme John Williams"},
- {iv:"5J",dir:"asc",t:"Ainsi parlait Zarathoustra",by:"Richard Strauss — 2001 : l’Odyssée de l’espace",bpm:60,hl:[0,1],n:[[48,2],[55,2],[60,3],[64,.5],[63,3]],yt:"Ainsi parlait Zarathoustra 2001 Odyssée de l'espace"},
- {iv:"5J",dir:"asc",t:"Scarborough Fair",by:"Chanson traditionnelle (Simon & Garfunkel)",note:"après la note répétée",bpm:130,hl:[1,2],n:[[62,2],[62,1],[69,2],[69,1],[64,1.5],[65,.5],[64,1],[62,3]],yt:"Scarborough Fair Simon Garfunkel"},
- {iv:"6m",dir:"asc",t:"The Entertainer",by:"Scott Joplin",note:"le saut après les petites notes",bpm:72,hl:[2,3],n:[[62,.25],[63,.25],[64,.25],[72,.5],[64,.25],[72,.5],[64,.25],[72,1.5]],yt:"The Entertainer Scott Joplin"},
- {iv:"6M",dir:"asc",t:"My Bonnie",by:"« My Bonnie Lies over the Ocean »",bpm:130,hl:[0,1],n:[[62,1],[71,1.5],[69,.5],[67,1],[69,1],[67,1],[64,1],[62,1],[59,2]],yt:"My Bonnie lies over the ocean"},
- {iv:"6M",dir:"asc",t:"Jingle Bells (couplet)",by:"« Dashing through the snow »",bpm:150,hl:[0,1],n:[[62,1],[71,1],[69,1],[67,1],[62,3]],yt:"Jingle Bells dashing through the snow"},
- {iv:"6M",dir:"asc",t:"Nocturne op. 9 n° 2",by:"Frédéric Chopin",bpm:60,hl:[0,1],n:[[70,1],[79,2],[77,.5],[79,.5],[77,1.5],[75,2]],yt:"Chopin Nocturne op 9 no 2"},
- {iv:"7m",dir:"asc",t:"Star Trek",by:"Thème de la série originale",note:"deux premières notes",bpm:80,hl:[0,1],n:[[60,1],[70,3]],yt:"Star Trek original series theme"},
- {iv:"7m",dir:"asc",t:"Somewhere",by:"Leonard Bernstein — West Side Story",note:"deux premières notes",bpm:70,hl:[0,1],n:[[60,1],[70,3]],yt:"Somewhere West Side Story"},
- {iv:"8J",dir:"asc",t:"Over the Rainbow",by:"Le Magicien d’Oz — « Some-where »",bpm:80,hl:[0,1],n:[[60,2],[72,2],[71,1],[67,.5],[69,.5],[71,1],[72,1]],yt:"Over the Rainbow Judy Garland"},
- {iv:"8J",dir:"asc",t:"When You Wish Upon a Star",by:"Pinocchio (Disney)",note:"deux premières notes",bpm:70,hl:[0,1],n:[[60,1],[72,2]],yt:"When You Wish Upon a Star Pinocchio"},
- {iv:"2m",dir:"desc",t:"La Lettre à Élise",by:"Beethoven",bpm:130,hl:[0,1],n:[[76,.5],[75,.5],[76,.5],[75,.5],[76,.5],[71,.5],[74,.5],[72,.5],[69,1.5]],yt:"Lettre à Elise Beethoven"},
- {iv:"2m",dir:"desc",t:"Joy to the World",by:"Chant de Noël",bpm:100,hl:[0,1],n:[[72,2],[71,.75],[69,.25],[67,1.5],[65,.5],[64,1],[62,1],[60,3]],yt:"Joy to the World"},
- {iv:"2M",dir:"desc",t:"Mary Had a Little Lamb",by:"Comptine anglaise",bpm:120,hl:[0,1],n:[[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,2]],yt:"Mary had a little lamb"},
- {iv:"2M",dir:"desc",t:"Yesterday",by:"The Beatles",bpm:90,hl:[0,1],n:[[67,.5],[65,.5],[65,3]],yt:"Yesterday The Beatles"},
- {iv:"3m",dir:"desc",t:"Hey Jude",by:"The Beatles",bpm:75,hl:[0,1],n:[[72,1],[69,2],[null,.5],[69,.5],[72,.5],[74,.5],[67,2]],yt:"Hey Jude The Beatles"},
- {iv:"3m",dir:"desc",t:"Le chant du coucou",by:"« Cou-cou ! »",bpm:100,hl:[0,1],n:[[67,1],[64,1.5],[null,.5],[67,1],[64,1.5]],yt:"chant du coucou oiseau"},
- {iv:"3M",dir:"desc",t:"5e Symphonie",by:"Beethoven — « pom pom pom pom »",note:"de la 3e à la 4e note",bpm:108,hl:[2,3],n:[[67,.5],[67,.5],[67,.5],[63,3],[null,.5],[65,.5],[65,.5],[65,.5],[62,3]],yt:"Beethoven 5e symphonie"},
- {iv:"3M",dir:"desc",t:"Summertime",by:"George Gershwin — « Sum-mer-time »",bpm:70,hl:[0,1],n:[[76,1],[72,1],[76,3]],yt:"Summertime Gershwin"},
- {iv:"3M",dir:"desc",t:"Swing Low, Sweet Chariot",by:"Negro spiritual",note:"deux premières notes",bpm:70,hl:[0,1],n:[[64,1.5],[60,2.5]],yt:"Swing Low Sweet Chariot"},
- {iv:"4J",dir:"desc",t:"Une petite musique de nuit",by:"Mozart",bpm:120,hl:[0,2],n:[[67,1],[null,.5],[62,.5],[67,1],[null,.5],[62,.5],[67,.5],[62,.5],[67,.5],[71,.5],[74,2]],yt:"Mozart petite musique de nuit"},
- {iv:"5J",dir:"desc",t:"Les Pierrafeu",by:"Générique — « Flint-stones »",note:"deux premières notes",bpm:100,hl:[0,1],n:[[72,1],[65,2]],yt:"Les Pierrafeu générique The Flintstones"}
+ {vid:"BePfzCOMRZQ",st:0,va:"John Williams",iv:"2m",dir:"asc",t:"Les Dents de la mer",by:"John Williams — le thème du requin",bpm:92,hl:[0,1],n:[[52,1],[53,1.5],[null,.5],[52,.5],[53,.5],[52,.5],[53,.5],[52,.25],[53,.25],[52,.25],[53,.25]],yt:"Les Dents de la mer thème John Williams"},
+ {vid:"VyZiIuMufTA",st:0,va:"Henry Mancini",iv:"2m",dir:"asc",t:"La Panthère rose",by:"Henry Mancini",bpm:112,hl:[0,1],n:[[63,.5],[64,1.5],[66,.5],[67,1.5]],yt:"La Panthère rose thème Henry Mancini"},
+ {vid:"c-CKUHOLziQ",st:0,va:"Berliner Philharmoniker",iv:"2m",dir:"asc",t:"Hymne à la joie",by:"Beethoven — 9e symphonie",note:"après la note répétée",bpm:120,hl:[1,2],n:[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]],yt:"Hymne à la joie Beethoven"},
+ {vid:"qMNgwKvdOcI",st:0,va:"BB LouLou - comptines et chansons",iv:"2M",dir:"asc",t:"Frère Jacques",by:"Comptine",bpm:112,hl:[0,1],n:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1]],yt:"Frère Jacques comptine"},
+ {vid:"7UaKJ_wdW_M",st:0,va:"Joyeux anniversaire!",iv:"2M",dir:"asc",t:"Joyeux anniversaire",by:"Chanson traditionnelle",note:"après la note répétée",bpm:100,hl:[1,2],n:[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2]],yt:"Joyeux anniversaire chanson"},
+ {vid:"hC567xspvOI",st:0,va:"Titounis",iv:"2M",dir:"asc",t:"Au clair de la lune",by:"Chanson traditionnelle",note:"après les trois do",bpm:120,hl:[2,3],n:[[60,1],[60,1],[60,1],[62,1],[64,2],[62,2],[60,1],[64,1],[62,1],[62,1],[60,3]],yt:"Au clair de la lune chanson"},
+ {vid:"W4RO7ywjJhY",st:0,va:"Tino Rossi",iv:"2M",dir:"asc",t:"Douce nuit",by:"Chant de Noël (F. X. Gruber)",bpm:96,hl:[0,1],n:[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3]],yt:"Douce nuit chant de Noël"},
+ {vid:"LOyucunA-UA",st:0,va:"Loreena McKennitt",iv:"3m",dir:"asc",t:"Greensleeves",by:"Chanson anglaise traditionnelle",bpm:150,hl:[0,1],n:[[69,1],[72,2],[74,1],[76,1.5],[77,.5],[76,1],[74,2],[71,1],[67,1.5],[69,.5],[71,1],[72,2]],yt:"Greensleeves"},
+ {vid:"Q2FzZSBD5LE",st:0,va:"Deep Purple Official",iv:"3m",dir:"asc",t:"Smoke on the Water",by:"Deep Purple — le riff",bpm:112,hl:[0,1],n:[[67,1],[70,1],[72,1.5],[null,.5],[67,1],[70,1],[73,.5],[72,2]],yt:"Smoke on the Water Deep Purple"},
+ {vid:"dGd7Ic7pi4U",st:0,va:"Jonas Kaufmann",iv:"3m",dir:"asc",t:"Berceuse de Brahms",by:"Johannes Brahms",note:"après la note répétée",bpm:110,hl:[1,2],n:[[69,.5],[69,.5],[72,2],[69,.5],[69,.5],[72,2],[69,.5],[72,.5],[77,1],[76,1.5],[74,.5],[74,1],[72,1]],yt:"Berceuse de Brahms"},
+ {vid:"USpYJB6rdRs",st:0,va:"Louis Armstrong And The All-Stars",iv:"3M",dir:"asc",t:"When the Saints Go Marching In",by:"Gospel, jazz de La Nouvelle-Orléans",bpm:160,hl:[0,1],n:[[60,1],[64,1],[65,1],[67,4],[60,1],[64,1],[65,1],[67,4]],yt:"When the Saints Go Marching In"},
+ {vid:"-pr43ScAi18",st:0,va:"Peter, Paul & Mary",iv:"3M",dir:"asc",t:"Kumbaya",by:"Chant traditionnel",bpm:100,hl:[0,1],n:[[60,1],[64,1],[67,2.5],[67,.5],[69,1],[69,1],[67,3]],yt:"Kumbaya my Lord"},
+ {vid:"yURAny6PLZY",st:0,va:"Herbert von Karajan",iv:"3M",dir:"asc",t:"Le Beau Danube bleu",by:"Johann Strauss II",note:"après la note répétée",bpm:150,hl:[1,2],n:[[62,1],[62,1],[66,1],[69,1],[69,2]],yt:"Le Beau Danube bleu Strauss"},
+ {vid:"FTIk66b3dds",st:0,va:"Garde Républicaine - Chœur de l'Armée française",iv:"4J",dir:"asc",t:"La Marseillaise",by:"« Allons enfants… »",note:"après la note répétée",bpm:100,hl:[1,2],n:[[62,.75],[62,.25],[67,1],[67,1],[69,1],[69,1],[74,2],[71,.75],[67,.25]],yt:"La Marseillaise"},
+ {vid:"3dL2RxGosrE",st:0,va:"Bernard Haitink",iv:"4J",dir:"asc",t:"Marche nuptiale",by:"Wagner — Lohengrin",bpm:70,hl:[0,1],n:[[67,1],[72,.75],[72,.25],[72,2],[67,1],[74,.75],[71,.25],[72,2]],yt:"Marche nuptiale Wagner Lohengrin"},
+ {vid:"u9j2QedcWyM",st:0,va:"Titounis",iv:"4J",dir:"asc",t:"Mon beau sapin",by:"Chant de Noël",bpm:90,hl:[0,1],n:[[62,1],[67,.75],[67,.25],[67,1.5],[69,.5],[71,.75],[71,.25],[71,1.5]],yt:"Mon beau sapin chanson"},
+ {vid:"9AFLU3QW7Tw",st:0,va:"Les petits chanteurs d'Aix en Provence",iv:"4J",dir:"asc",t:"Ce n’est qu’un au revoir",by:"Auld Lang Syne",bpm:90,hl:[0,1],n:[[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1]],yt:"Ce n'est qu'un au revoir"},
+ {vid:"G3G-suuZgK4",st:0,va:"Judy Collins",iv:"4J",dir:"asc",t:"Amazing Grace",by:"Hymne traditionnel",bpm:100,hl:[0,1],n:[[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2]],yt:"Amazing Grace"},
+ {vid:"POdQR2fNX5c",st:0,va:"Larry Kert",iv:"TT",dir:"asc",t:"Maria",by:"Leonard Bernstein — West Side Story",bpm:70,hl:[0,1],n:[[60,1],[66,1],[67,3]],yt:"Maria West Side Story"},
+ {vid:"0u5PEhjyMfo",st:0,va:"The Simpsons",iv:"TT",dir:"asc",t:"Les Simpson",by:"Générique de Danny Elfman — « The Simp-… »",note:"deux premières notes",bpm:100,hl:[0,1],n:[[72,.7],[78,2]],yt:"Les Simpson générique"},
+ {vid:"OLNgMEBTI5o",st:0,va:"Les Patapons",iv:"5J",dir:"asc",t:"Ah ! vous dirai-je, maman",by:"Comptine (variations de Mozart)",note:"après la note répétée",bpm:110,hl:[1,2],n:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2]],yt:"Ah vous dirai-je maman"},
+ {vid:"e9lapdvLSGw",st:0,va:"John Williams",iv:"5J",dir:"asc",t:"Star Wars",by:"John Williams — thème principal",note:"après les trois notes d’appel",bpm:100,hl:[3,4],n:[[55,1/3],[55,1/3],[55,1/3],[60,2],[67,2],[65,1/3],[64,1/3],[62,1/3],[72,2],[67,1]],yt:"Star Wars main theme John Williams"},
+ {vid:"F_zDm2EGv6I",st:0,va:"Royal Concertgebouw Orchestra",iv:"5J",dir:"asc",t:"Ainsi parlait Zarathoustra",by:"Richard Strauss — 2001 : l’Odyssée de l’espace",bpm:60,hl:[0,1],n:[[48,2],[55,2],[60,3],[64,.5],[63,3]],yt:"Ainsi parlait Zarathoustra 2001 Odyssée de l'espace"},
+ {vid:"-Jj4s9I-53g",st:0,va:"Simon & Garfunkel",iv:"5J",dir:"asc",t:"Scarborough Fair",by:"Chanson traditionnelle (Simon & Garfunkel)",note:"après la note répétée",bpm:130,hl:[1,2],n:[[62,2],[62,1],[69,2],[69,1],[64,1.5],[65,.5],[64,1],[62,3]],yt:"Scarborough Fair Simon Garfunkel"},
+ {vid:"3Hp1Y8R_dCw",st:0,va:"Joshua Rifkin",iv:"6m",dir:"asc",t:"The Entertainer",by:"Scott Joplin",note:"le saut après les petites notes",bpm:72,hl:[2,3],n:[[62,.25],[63,.25],[64,.25],[72,.5],[64,.25],[72,.5],[64,.25],[72,1.5]],yt:"The Entertainer Scott Joplin"},
+ {vid:"KTsOl5ipEbE",st:0,va:"The Countdown Kids",iv:"6M",dir:"asc",t:"My Bonnie",by:"« My Bonnie Lies over the Ocean »",bpm:130,hl:[0,1],n:[[62,1],[71,1.5],[69,.5],[67,1],[69,1],[67,1],[64,1],[62,1],[59,2]],yt:"My Bonnie lies over the ocean"},
+ {vid:"4YBGRGBj7_w",st:0,va:"Super Simple Songs",iv:"6M",dir:"asc",t:"Jingle Bells (couplet)",by:"« Dashing through the snow »",bpm:150,hl:[0,1],n:[[62,1],[71,1],[69,1],[67,1],[62,3]],yt:"Jingle Bells dashing through the snow"},
+ {vid:"S8YhDR2fOUg",st:0,va:"Maurizio Pollini",iv:"6M",dir:"asc",t:"Nocturne op. 9 n° 2",by:"Frédéric Chopin",bpm:60,hl:[0,1],n:[[70,1],[79,2],[77,.5],[79,.5],[77,1.5],[75,2]],yt:"Chopin Nocturne op 9 no 2"},
+ {vid:"2vt9F8C9jSQ",st:0,va:"Alexander Courage",iv:"7m",dir:"asc",t:"Star Trek",by:"Thème de la série originale",note:"deux premières notes",bpm:80,hl:[0,1],n:[[60,1],[70,3]],yt:"Star Trek original series theme"},
+ {vid:"PtwIFrtZ7ww",st:0,va:"Marni Nixon",iv:"7m",dir:"asc",t:"Somewhere",by:"Leonard Bernstein — West Side Story",note:"deux premières notes",bpm:70,hl:[0,1],n:[[60,1],[70,3]],yt:"Somewhere West Side Story"},
+ {vid:"XW5nIlIfR5s",st:0,va:"Judy Garland",iv:"8J",dir:"asc",t:"Over the Rainbow",by:"Le Magicien d’Oz — « Some-where »",bpm:80,hl:[0,1],n:[[60,2],[72,2],[71,1],[67,.5],[69,.5],[71,1],[72,1]],yt:"Over the Rainbow Judy Garland"},
+ {vid:"57PQfc-mtZw",st:0,va:"Cliff Edwards",iv:"8J",dir:"asc",t:"When You Wish Upon a Star",by:"Pinocchio (Disney)",note:"deux premières notes",bpm:70,hl:[0,1],n:[[60,1],[72,2]],yt:"When You Wish Upon a Star Pinocchio"},
+ {vid:"phu6J0_OdNk",st:0,va:"Vladimir Ashkenazy",iv:"2m",dir:"desc",t:"La Lettre à Élise",by:"Beethoven",bpm:130,hl:[0,1],n:[[76,.5],[75,.5],[76,.5],[75,.5],[76,.5],[71,.5],[74,.5],[72,.5],[69,1.5]],yt:"Lettre à Elise Beethoven"},
+ {vid:"0nU-Ivv-U3Q",st:0,va:"The Choir of King's College, Cambridge",iv:"2m",dir:"desc",t:"Joy to the World",by:"Chant de Noël",bpm:100,hl:[0,1],n:[[72,2],[71,.75],[69,.25],[67,1.5],[65,.5],[64,1],[62,1],[60,3]],yt:"Joy to the World"},
+ {vid:"pb0LKINJtgY",st:0,va:"Cocomelon - Nursery Rhymes",iv:"2M",dir:"desc",t:"Mary Had a Little Lamb",by:"Comptine anglaise",bpm:120,hl:[0,1],n:[[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,2]],yt:"Mary had a little lamb"},
+ {vid:"NrgmdOz227I",st:0,va:"The Beatles",iv:"2M",dir:"desc",t:"Yesterday",by:"The Beatles",bpm:90,hl:[0,1],n:[[67,.5],[65,.5],[65,3]],yt:"Yesterday The Beatles"},
+ {vid:"mQER0A0ej0M",st:0,va:"The Beatles",iv:"3m",dir:"desc",t:"Hey Jude",by:"The Beatles",bpm:75,hl:[0,1],n:[[72,1],[69,2],[null,.5],[69,.5],[72,.5],[74,.5],[67,2]],yt:"Hey Jude The Beatles"},
+ {vid:"02L5OPjO3UE",st:0,va:"Vilde Danmark",iv:"3m",dir:"desc",t:"Le chant du coucou",by:"« Cou-cou ! »",bpm:100,hl:[0,1],n:[[67,1],[64,1.5],[null,.5],[67,1],[64,1.5]],yt:"chant du coucou oiseau"},
+ {vid:"xK2YGMISH8I",st:0,va:"Berliner Philharmoniker",iv:"3M",dir:"desc",t:"5e Symphonie",by:"Beethoven — « pom pom pom pom »",note:"de la 3e à la 4e note",bpm:108,hl:[2,3],n:[[67,.5],[67,.5],[67,.5],[63,3],[null,.5],[65,.5],[65,.5],[65,.5],[62,3]],yt:"Beethoven 5e symphonie"},
+ {vid:"2HJCN3upMHE",st:0,va:"EllaFitzgeraldVEVO",iv:"3M",dir:"desc",t:"Summertime",by:"George Gershwin — « Sum-mer-time »",bpm:70,hl:[0,1],n:[[76,1],[72,1],[76,3]],yt:"Summertime Gershwin"},
+ {vid:"rYEMBGEoazI",st:0,va:"Paul Robeson",iv:"3M",dir:"desc",t:"Swing Low, Sweet Chariot",by:"Negro spiritual",note:"deux premières notes",bpm:70,hl:[0,1],n:[[64,1.5],[60,2.5]],yt:"Swing Low Sweet Chariot"},
+ {vid:"oMC3iT9ONBA",st:0,va:"Orpheus Chamber Orchestra",iv:"4J",dir:"desc",t:"Une petite musique de nuit",by:"Mozart",bpm:120,hl:[0,2],n:[[67,1],[null,.5],[62,.5],[67,1],[null,.5],[62,.5],[67,.5],[62,.5],[67,.5],[71,.5],[74,2]],yt:"Mozart petite musique de nuit"},
+ {vid:"Vsc61iXsLYQ",st:0,va:"The B-52's (version du film de 1994)",iv:"5J",dir:"desc",t:"Les Pierrafeu",by:"Générique — « Flint-stones »",note:"deux premières notes",bpm:100,hl:[0,1],n:[[72,1],[65,2]],yt:"Les Pierrafeu générique The Flintstones"}
 ];
 const NO_SONG = {
   "7Masc":"Peu de chansons connues commencent par une 7e majeure. Astuce : pense à l’octave, puis redescends d’un demi-ton.",
@@ -1560,7 +1563,7 @@ function openVideo(s){
   if (navigator.onLine === false){ toast("Connexion Internet nécessaire pour écouter l’original."); return; }
   stopAll();
   const st = s.st || 0;
-  modal(`<h3>${esc(s.t)}</h3><p>${esc(s.by)}</p>
+  modal(`<h3>${esc(s.t)}</h3><p>${esc(s.by)}${s.va ? `<br>Enregistrement : ${esc(s.va)}` : ""}</p>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${s.vid}?autoplay=1&playsinline=1&rel=0&start=${st}"
       title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <div class="actions"><a class="btn ghost" href="https://www.youtube.com/watch?v=${s.vid}&t=${st}s" target="_blank" rel="noopener">Ouvrir dans YouTube ↗</a>
@@ -2168,7 +2171,7 @@ function renderSongs(dir){
   if (!dir){ pushNav(); stopAll(); window.scrollTo(0,0); }
   dir = dir || "asc";
   let h = subHeader("Chansons repères");
-  h += `<p class="intro">Pour reconnaître un intervalle, associe-le au début d’une chanson que tu connais. <b>▶ Début</b> joue le début de la mélodie au piano, <b>Intervalle</b> joue seulement les deux notes, et <b>▶ Original</b> fait écouter la vraie chanson (vidéo YouTube, connexion nécessaire).</p>`;
+  h += `<p class="intro">Pour reconnaître un intervalle, associe-le au début d’une chanson que tu connais. <b>▶ Début</b> joue le début de la mélodie au piano, <b>Intervalle</b> joue seulement les deux notes, et <b>▶ Original</b> fait écouter la vraie chanson (vidéo YouTube, connexion nécessaire). L’original peut être dans une autre tonalité : c’est l’écart entre les deux notes qui compte.</p>`;
   h += `<div class="seg"><button class="${dir==="asc"?"on":""}" data-sdir="asc">↑ Montants</button><button class="${dir==="desc"?"on":""}" data-sdir="desc">↓ Descendants</button></div>`;
   EIV.forEach(x=>{
     const list = songsFor(x.k, dir);
