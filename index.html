@@ -185,6 +185,11 @@ details.more .more-body{padding:0 14px 14px;font-size:14.5px;color:var(--text);o
 .tool span{font-size:24px}
 .tool:active{transform:translateY(2px)}
 .install{width:100%;margin:-8px 0 18px;padding:12px 14px;border-radius:14px;border:1px dashed var(--accent);color:var(--accent);font-weight:700;font-size:14px}
+.unlock{width:100%;margin:0 0 18px;padding:14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:15px}
+.unlock.relock{border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:13.5px;padding:10px}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sbtn.yt{border-color:#e5484d;color:#e5484d}
 .top.sub{padding-bottom:10px}
 .top.sub .brand{font-size:19px}
 
@@ -470,10 +475,38 @@ function audioReady(){
     const d = noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = (Math.random()*2-1)*(1-i/d.length);
   }
   if (actx.state === "suspended") actx.resume();
+  loadPiano();
   return actx;
+}
+/* Vrai piano (Salamander Grand Piano, A. Holm, CC-BY 3.0) : utilisé si les fichiers audio/piano/*.mp3 sont présents,
+   sinon on garde le piano de synthèse ci-dessous. */
+const PIANO_FILES = ["A1","C2","Ds2","Fs2","A2","C3","Ds3","Fs3","A3","C4","Ds4","Fs4","A4","C5","Ds5","Fs5","A5","C6","Ds6","Fs6","A6","C7"];
+const fileMidi = n => { const m = n.match(/^([A-G])(s?)(\d)$/); return 12*(+m[3]+1) + {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]] + (m[2] ? 1 : 0); };
+let pianoBufs = null, pianoLoading = null;
+function loadPiano(){
+  if (pianoLoading || !actx || !/^https?:$/.test(location.protocol)) return pianoLoading;
+  const decode = b => new Promise((res, rej) => actx.decodeAudioData(b, res, rej));
+  const get = n => fetch(`audio/piano/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); });
+  pianoLoading = get("C4")                                   // les fichiers sont-ils installés ? (un seul essai)
+    .then(() => Promise.all(PIANO_FILES.map(n => get(n).then(decode).then(buf => [fileMidi(n), buf]))))
+    .then(list => { pianoBufs = list; })
+    .catch(() => { pianoBufs = null; });                     // pas de fichiers : piano de synthèse
+  return pianoLoading;
+}
+const whenPiano = () => (pianoBufs || !pianoLoading) ? Promise.resolve() : Promise.race([pianoLoading, new Promise(r => setTimeout(r, 2500))]);
+function sampleTone(midi, t, dur, vel){
+  let best = pianoBufs[0];
+  for (const s of pianoBufs) if (Math.abs(s[0]-midi) < Math.abs(best[0]-midi)) best = s;
+  const src = actx.createBufferSource(), g = actx.createGain();
+  src.buffer = best[1]; src.playbackRate.value = Math.pow(2, (midi-best[0])/12);
+  g.gain.setValueAtTime(.75*vel, t);
+  g.gain.setTargetAtTime(0.0001, t+dur, .2);             // relâchement de la touche
+  src.connect(g); g.connect(master); src.start(t); src.stop(t+dur+1.4);
+  voices.push({g, end:t+dur+1.4});
 }
 const PARTIALS = [1, .52, .3, .19, .12, .075, .05, .03];
 function tone(midi, t, dur=1.4, vel=.8){
+  if (pianoBufs) return sampleTone(midi, t, dur, vel);
   const f = 440*Math.pow(2,(midi-69)/12);
   const out = actx.createGain(), lp = actx.createBiquadFilter();
   lp.type = "lowpass"; lp.Q.value = .4;
@@ -1187,6 +1220,7 @@ function renderHome(){
       <p>${esc(C.d)} · ${SERIES_LEN} questions</p>
       <button class="btn primary" data-start="${nl}">${totalStars ? "Reprendre" : "C’est parti"} →</button>
     </section>`;
+    if (LEVELS.some((L,i)=>!levelUnlocked(i))) html += `<button class="unlock" id="btnUnlockAll">🔓 Débloquer tous les niveaux</button>`;
     html += levelsHTML(LEVELS, levelUnlocked, catStars, id=>state.cats[id], "cat");
   } else {
     const nl = earNextLesson(), C = EAR_LESSONS[nl];
@@ -1202,20 +1236,26 @@ function renderHome(){
       <button class="tool" id="btnSongs"><span>🎵</span>Chansons repères</button>
       <button class="tool" id="btnStats"><span>📊</span>Statistiques</button>
     </div>`;
+    if (EAR_LEVELS.some((L,i)=>!earLevelUnlocked(i))) html += `<button class="unlock" id="btnUnlockAll">🔓 Débloquer tous les niveaux</button>`;
     html += levelsHTML(EAR_LEVELS, earLevelUnlocked, earStars, id=>state.ear[id], "ecat");
   }
+  if (state.unlockAll) html += `<button class="unlock relock" id="btnRelock">🔒 Revenir au parcours progressif</button>`;
   html += `<p class="foot">Progression enregistrée sur cet appareil.</p>`;
   app.innerHTML = html;
+  const bu = document.getElementById("btnUnlockAll");
+  if (bu) bu.onclick = ()=>{ state.unlockAll = true; save(); renderHome(); toast("🔓 Tous les niveaux sont débloqués (théorie et oreille)."); };
+  const br = document.getElementById("btnRelock");
+  if (br) br.onclick = ()=>{ state.unlockAll = false; save(); renderHome(); toast("🔒 Les niveaux se débloquent à nouveau avec les étoiles."); };
   requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll(".bar>i[data-w]").forEach(b=>b.style.width=b.dataset.w+"%")));
   app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ state.tab = b.dataset.tab; save(); renderHome(); });
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.start));
   app.querySelectorAll("[data-estart]").forEach(b=>b.onclick=()=>startEar({lesson:b.dataset.estart}));
   app.querySelectorAll(".cat[data-cat]").forEach(b=>b.onclick=()=>{
-    if (b.dataset.lock){ const prev = LEVELS[b.dataset.lock-1].t; toast(`Obtiens au moins 1 ★ dans chaque leçon « ${prev} » pour débloquer ce niveau.`); return; }
+    if (b.dataset.lock){ const prev = LEVELS[b.dataset.lock-1].t; toast(`Obtiens au moins 1 ★ dans chaque leçon « ${prev} » pour débloquer ce niveau, ou touche « 🔓 Débloquer tous les niveaux ».`); return; }
     startQuiz(b.dataset.cat);
   });
   app.querySelectorAll(".cat[data-ecat]").forEach(b=>b.onclick=()=>{
-    if (b.dataset.lock){ const prev = EAR_LEVELS[b.dataset.lock-1].t; toast(`Obtiens au moins 1 ★ dans chaque leçon « ${prev} » pour débloquer ce niveau.`); return; }
+    if (b.dataset.lock){ const prev = EAR_LEVELS[b.dataset.lock-1].t; toast(`Obtiens au moins 1 ★ dans chaque leçon « ${prev} » pour débloquer ce niveau, ou touche « 🔓 Débloquer tous les niveaux ».`); return; }
     startEar({lesson:b.dataset.ecat});
   });
   if (ear){
@@ -1415,7 +1455,7 @@ function openSettings(){
     <div class="row"><span>Sons dans la théorie<small>Bouton ▶ pour écouter les notes (l’oreille joue toujours le son)</small></span><button class="switch ${state.sound?"on":""}" data-act="sound" aria-label="Sons"></button></div>
     <div class="row"><span>Tout débloquer<small>Accéder librement à tous les niveaux (théorie et oreille)</small></span><button class="switch ${state.unlockAll?"on":""}" data-act="unlock" aria-label="Tout débloquer"></button></div>
     ${installPrompt && !isStandalone() ? `<div class="row"><span>Installer l’appli<small>Ajoute une icône sur l’écran d’accueil, fonctionne hors connexion</small></span><button class="chip on" data-act="install">Installer</button></div>` : ""}
-    <p class="sources">Contenus inspirés de : A. Danhauser, <i>Théorie de la musique</i> · <i>Open Music Theory</i> (Gotham, Gullings, Hamm et al.) · D. Haerle, <i>The Jazz Language</i> · C. Debeauvois, <i>Théorie expliquée aux enfants</i> · J. Mulholland & T. Hojnacki, <i>The Berklee Book of Jazz Harmony</i>.<br>Chansons repères : seuls les tout premiers sons de chaque mélodie sont rejoués au piano, à des fins d’apprentissage ; le lien YouTube ouvre une recherche pour écouter l’original.</p>
+    <p class="sources">Contenus inspirés de : A. Danhauser, <i>Théorie de la musique</i> · <i>Open Music Theory</i> (Gotham, Gullings, Hamm et al.) · D. Haerle, <i>The Jazz Language</i> · C. Debeauvois, <i>Théorie expliquée aux enfants</i> · J. Mulholland & T. Hojnacki, <i>The Berklee Book of Jazz Harmony</i>.<br>Chansons repères : seuls les tout premiers sons de chaque mélodie sont rejoués au piano, à des fins d’apprentissage ; les originaux sont lus depuis YouTube.<br>Son de piano : <i>Salamander Grand Piano</i> d’Alexander Holm (licence CC-BY 3.0).</p>
     <div class="actions"><button class="btn danger" data-act="reset">Réinitialiser la progression</button><button class="btn ghost" data-act="close">Fermer</button></div>`,
   {
     sound:(b)=>{ state.sound=!state.sound; b.classList.toggle("on",state.sound); save(); return true; },
@@ -1515,6 +1555,17 @@ const NO_SONG = {
 };
 const songsFor = (iv, dir) => SONGS.filter(s=>s.iv===iv && s.dir===dir);
 const ytURL = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+function openVideo(s){
+  if (!s.vid){ window.open(ytURL(s.yt), "_blank", "noopener"); return; }
+  if (navigator.onLine === false){ toast("Connexion Internet nécessaire pour écouter l’original."); return; }
+  stopAll();
+  const st = s.st || 0;
+  modal(`<h3>${esc(s.t)}</h3><p>${esc(s.by)}</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${s.vid}?autoplay=1&playsinline=1&rel=0&start=${st}"
+      title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="actions"><a class="btn ghost" href="https://www.youtube.com/watch?v=${s.vid}&t=${st}s" target="_blank" rel="noopener">Ouvrir dans YouTube ↗</a>
+    <button class="btn primary" data-act="close">Fermer</button></div>`);
+}
 function seqSong(s){
   const spb = 60/s.bpm, ev = []; let at = 0;
   s.n.forEach(([m,b])=>{ if (m != null) ev.push({at, n:[m], d:Math.max(b*spb*.92, .2)}); at += b*spb; });
@@ -1921,7 +1972,7 @@ function renderEarQ(){
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>answerEar(b.dataset.k));
   if (ES.ty === "mel") bindMel();
   fitClefs(app);
-  setTimeout(()=>{ if (ES && ES.q === q) earPlay(); }, 350);
+  setTimeout(()=>whenPiano().then(()=>{ if (ES && ES.q === q) earPlay(); }), 350);
 }
 function updateSlots(){
   const q = ES.q, el = document.getElementById("slots"); if (!el) return;
@@ -1988,6 +2039,7 @@ function showEarSheet(good, k){
       <button class="sbtn" id="sAgain">▶ Réécouter</button>
       ${!good && T.cmp ? `<button class="sbtn" id="sMine">▶ Ta réponse</button>` : ""}
       ${song ? `<button class="sbtn song" id="sSong">♪ ${esc(song.t)}</button>` : ""}
+      ${song && song.vid ? `<button class="sbtn yt" id="sOrig">▶ Original</button>` : ""}
     </div>
     <button class="btn ${good?"ok":"ko"}" id="btnNext">${last ? "Voir le résultat" : "Continuer"}</button>
   </div>`;
@@ -1997,6 +2049,7 @@ function showEarSheet(good, k){
   document.getElementById("sAgain").onclick = ()=>earPlay();
   const mine = document.getElementById("sMine"); if (mine) mine.onclick = ()=>playSeq(T.cmp(q, k));
   const sg = document.getElementById("sSong"); if (sg) sg.onclick = ()=>playSeq(seqSong(song));
+  const so = document.getElementById("sOrig"); if (so) so.onclick = ()=>openVideo(song);
   document.getElementById("btnNext").onclick = earNext;
   document.getElementById("btnNext").focus({preventScroll:true});
 }
@@ -2115,7 +2168,7 @@ function renderSongs(dir){
   if (!dir){ pushNav(); stopAll(); window.scrollTo(0,0); }
   dir = dir || "asc";
   let h = subHeader("Chansons repères");
-  h += `<p class="intro">Pour reconnaître un intervalle, associe-le au début d’une chanson que tu connais. <b>▶ Début</b> joue le début de la mélodie au piano, <b>Intervalle</b> joue seulement les deux notes, et <b>YouTube</b> ouvre une recherche pour écouter l’original.</p>`;
+  h += `<p class="intro">Pour reconnaître un intervalle, associe-le au début d’une chanson que tu connais. <b>▶ Début</b> joue le début de la mélodie au piano, <b>Intervalle</b> joue seulement les deux notes, et <b>▶ Original</b> fait écouter la vraie chanson (vidéo YouTube, connexion nécessaire).</p>`;
   h += `<div class="seg"><button class="${dir==="asc"?"on":""}" data-sdir="asc">↑ Montants</button><button class="${dir==="desc"?"on":""}" data-sdir="desc">↓ Descendants</button></div>`;
   EIV.forEach(x=>{
     const list = songsFor(x.k, dir);
@@ -2125,7 +2178,7 @@ function renderSongs(dir){
       const i = SONGS.indexOf(s);
       h += `<div class="song"><b>${esc(s.t)}</b><div class="by">${esc(s.by)}${s.note ? ` · <i>${esc(s.note)}</i>` : ""}</div>
         <div class="acts"><button class="sbtn" data-song="${i}">▶ Début</button><button class="sbtn" data-songiv="${i}">Intervalle</button>
-        <a class="sbtn" href="${ytURL(s.yt)}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`;
+        ${s.vid ? `<button class="sbtn yt" data-vid="${i}">▶ Original</button>` : `<a class="sbtn yt" href="${ytURL(s.yt)}" target="_blank" rel="noopener">YouTube ↗</a>`}</div></div>`;
     });
     h += `</section>`;
   });
@@ -2135,6 +2188,7 @@ function renderSongs(dir){
   app.querySelectorAll("[data-piv]").forEach(b=>b.onclick=()=>{ const s = EIVK[b.dataset.piv].s; playSeq(seqMel(dir==="asc" ? [60, 60+s] : [72, 72-s])); });
   app.querySelectorAll("[data-song]").forEach(b=>b.onclick=()=>playSeq(seqSong(SONGS[+b.dataset.song])));
   app.querySelectorAll("[data-songiv]").forEach(b=>b.onclick=()=>playSeq(seqSongIv(SONGS[+b.dataset.songiv])));
+  app.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>openVideo(SONGS[+b.dataset.vid]));
 }
 
 function renderEarStats(){

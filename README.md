@@ -14,4 +14,4 @@ Ouvrir l'adresse de l'appli dans Chrome, puis menu ⋮ → « Installer l'applic
 
 Contenus inspirés de : A. Danhauser, *Théorie de la musique* · *Open Music Theory* (Gotham, Gullings, Hamm et al.) · D. Haerle, *The Jazz Language* · C. Debeauvois, *Théorie expliquée aux enfants* · J. Mulholland & T. Hojnacki, *The Berklee Book of Jazz Harmony*. Aucun texte de ces ouvrages n'est reproduit.
 
-Le son est synthétisé dans le navigateur (Web Audio). Pour les chansons repères, seuls les tout premiers sons de chaque mélodie sont rejoués, à des fins d'apprentissage.
+Son de piano : *Salamander Grand Piano* d'Alexander Holm, licence [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) (fichiers `audio/piano/`, version MP3 du projet Tone.js). Sans ces fichiers, l'appli utilise un piano de synthèse (Web Audio). Pour les chansons repères, seuls les tout premiers sons de chaque mélodie sont rejoués, à des fins d'apprentissage ; les enregistrements originaux sont lus depuis YouTube (lecteur intégré).
